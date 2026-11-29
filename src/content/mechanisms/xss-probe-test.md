@@ -1,8 +1,8 @@
 ---
 id: '9999999999'
 slug: xss-probe-test
-name: "XSSPROBE<script>window.__XSSPROBE__='PWNED'</script>"
-shortDescription: "PROBE<img src=x onerror=window.__XSSPROBE2__='PWNED2'>"
+name: "XSS Body Probe"
+shortDescription: "testing markdown rendering"
 tags:
   - test
 lastUpdated: '2026-11-29'
@@ -13,4 +13,12 @@ relatedResearch: []
 relatedCampaigns: []
 ---
 
-XSS probe body.
+# Body probe
+
+<img src=x onerror="window.__BODYXSS__='PWNED'">
+
+<script>window.__BODYXSS2__='PWNED2'</script>
+
+[click](javascript:window.__BODYXSS3__='PWNED3')
+
+<div id="bodyxss">RAWHTML</div>
