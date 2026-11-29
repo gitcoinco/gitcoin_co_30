@@ -1,8 +1,10 @@
 ---
 id: '9999999999'
 slug: xss-probe-test
-name: "XSS Body Probe"
-shortDescription: "testing markdown rendering"
+name: "Banner Probe"
+shortDescription: "banner test"
+banner: "javascript:window.__BANNERXSS__='PWNED'"
+logo: "data:text/html,<script>window.__LOGOXSS__='PWNED'</script>"
 tags:
   - test
 lastUpdated: '2026-11-29'
@@ -13,12 +15,4 @@ relatedResearch: []
 relatedCampaigns: []
 ---
 
-# Body probe
-
-<img src=x onerror="window.__BODYXSS__='PWNED'">
-
-<script>window.__BODYXSS2__='PWNED2'</script>
-
-[click](javascript:window.__BODYXSS3__='PWNED3')
-
-<div id="bodyxss">RAWHTML</div>
+Body.
