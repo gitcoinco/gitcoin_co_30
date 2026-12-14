@@ -2,15 +2,33 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    dangerouslyAllowSVG: false,
+    dangerouslyAllowLocalIP: false,
+    maximumRedirects: 0,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'none'; script-src 'none'; sandbox;",
     remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "raw.githubusercontent.com" },
-      // GitHub-hosted issue attachment images (used in preview page)
-      { protocol: "https", hostname: "user-images.githubusercontent.com" },
-      { protocol: "https", hostname: "*.githubusercontent.com" },
       {
         protocol: "https",
-        hostname: "github-production-user-asset-*.s3.amazonaws.com",
+        hostname: "raw.githubusercontent.com",
+        port: "",
+        pathname: "/gitcoinco/gitcoin_co_30/**",
+        search: "",
+      },
+      // GitHub-hosted issue attachment images (used in preview page)
+      {
+        protocol: "https",
+        hostname: "user-images.githubusercontent.com",
+        port: "",
+        pathname: "/**",
+        search: "",
+      },
+      {
+        protocol: "https",
+        hostname: "github-production-user-asset-6210df.s3.amazonaws.com",
+        port: "",
+        pathname: "/**",
+        search: "",
       },
     ],
   },
@@ -103,11 +121,6 @@ const nextConfig: NextConfig = {
         destination: "https://app.gitcoin.co/blog/tag/:path*",
       },
 
-      // impact.gitcoin.co rewrites
-      {
-        source: "/impact/:path*",
-        destination: "https://impact.gitcoin.co/impact/:path*",
-      },
     ];
   },
 };
