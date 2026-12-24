@@ -80,12 +80,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/whitepaper",
-        destination: "http://docs.love.fund/",
+        destination: "https://transmission.gitcoin.co/",
         permanent: false,
       },
       {
         source: "/whitepaper/:path*",
-        destination: "http://docs.love.fund/",
+        destination: "https://transmission.gitcoin.co/",
         permanent: false,
       },
       {
