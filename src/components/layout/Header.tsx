@@ -143,8 +143,13 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center xl:gap-8 gap-2 lg:flex">
+        <div className="hidden items-center xl:gap-3 gap-2 lg:flex">
           <SearchBar placeholder="Search..." size="sm" className="w-48" />
+          <span className="hidden xl:block">
+            <Button variant="secondary" href="/partner" size="sm">
+              Partner with us
+            </Button>
+          </span>
           <Button href="/join" size="sm">
             Join Gitcoin
           </Button>
@@ -193,13 +198,23 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <Button
-            href="/join"
-            size="sm"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Join Gitcoin
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              href="/join"
+              size="sm"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Join Gitcoin
+            </Button>
+            <Button
+              variant="secondary"
+              href="/partner"
+              size="sm"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Partner with us
+            </Button>
+          </div>
         </nav>
       )}
     </div>

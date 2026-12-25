@@ -1,0 +1,90 @@
+/* Hallmark · macrostructure: Narrative Workflow · tone: atmospheric, plain-spoken · anchor hue: teal
+ * theme: Gitcoin site tokens (globals.css) + one ember from the zine cover
+ * motion: one scroll-led particle field; reduced motion gets still drawings */
+.field {
+  --field-ember: #e0592a;
+  position: relative;
+  isolation: isolate;
+}
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.field[data-flat] :is(.canvas, [data-form]) {
+  display: none;
+}
+
+@media (scripting: none) {
+  .field :is(.canvas, [data-form]) {
+    display: none;
+  }
+}
+
+/* the choices: heading, tree, then the words that go with where you are */
+.scene {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 4rem;
+}
+.tree {
+  height: 20rem;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+}
+.beats {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .field:not([data-flat]) .pin {
+    height: 300vh;
+  }
+  .field:not([data-flat]) .scene {
+    position: sticky;
+    top: 68px;
+    height: calc(100vh - 68px);
+    height: calc(100svh - 68px);
+    padding-block: clamp(1.5rem, 5vh, 3.5rem);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: clamp(0.5rem, 2vh, 1.25rem);
+  }
+  .field:not([data-flat]) .tree {
+    height: auto;
+  }
+  .field:not([data-flat]) .beats > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 420ms;
+  }
+  .field:not([data-flat]) .pin[data-beat="0"] .beats > :last-child,
+  .field:not([data-flat]) .pin[data-beat="1"] .beats > :first-child {
+    opacity: 0;
+  }
+}
+
+/* one benefit at a time */
+.stage {
+  height: min(74vw, 21rem);
+}
+@media (min-width: 768px) {
+  .stage {
+    height: min(66vh, 35rem);
+    min-height: 22rem;
+  }
+}
+.round {
+  height: min(88vw, 27rem);
+}
+@media (min-width: 768px) {
+  .round {
+    height: min(74vh, 38rem);
+    min-height: 22rem;
+  }
+}

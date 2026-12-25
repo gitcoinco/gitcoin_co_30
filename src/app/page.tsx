@@ -123,8 +123,11 @@ export default function HomePage() {
                   <Button href="/join" size="lg">
                     Join Gitcoin
                   </Button>
-                  <p className="font-serif text-gray-100">
-                    $100 a year, or 10,000 GTC staked
+                  <Button href="/partner" variant="secondary" size="lg">
+                    Partner with us
+                  </Button>
+                  <p className="basis-full font-serif text-gray-100">
+                    Membership is $100 a year, or 10,000 GTC staked.
                   </p>
                 </div>
 
