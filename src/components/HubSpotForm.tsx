@@ -1,12 +1,16 @@
 "use client";
 
 import Script from "next/script";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 interface HubSpotFormProps {
   portalId: string;
   formId: string;
   formInstanceId?: string;
+  /** Replaces the form's own submit button label */
+  submitText?: string;
+  /** Called once HubSpot has accepted the submission */
+  onSubmitted?: () => void;
   /** Optional extra CSS class on the container div */
   className?: string;
 }
@@ -22,10 +26,17 @@ export default function HubSpotForm({
   portalId,
   formId,
   formInstanceId,
+  submitText,
+  onSubmitted,
   className = "",
 }: HubSpotFormProps) {
   const containerId = `hs-form-${formId.slice(0, 8)}`;
   const created = useRef(false);
+  const onSubmittedRef = useRef(onSubmitted);
+
+  useEffect(() => {
+    onSubmittedRef.current = onSubmitted;
+  }, [onSubmitted]);
 
   function createForm() {
     if (created.current || !window.hbspt) return;
@@ -35,6 +46,8 @@ export default function HubSpotForm({
       portalId,
       formId,
       ...(formInstanceId ? { formInstanceId } : {}),
+      ...(submitText ? { submitText } : {}),
+      ...(onSubmitted ? { onFormSubmitted: () => onSubmittedRef.current?.() } : {}),
       target: `#${containerId}`,
     });
   }
@@ -44,7 +57,7 @@ export default function HubSpotForm({
       <Script
         src="//js.hsforms.net/forms/embed/v2.js"
         strategy="afterInteractive"
-        onLoad={createForm}
+        onReady={createForm}
       />
       <div id={containerId} className={className} />
     </>

@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import { pageSeo, siteDescription } from "@/lib/page-seo";
 import { ListPageLayout } from "@/components/layouts";
 import { AppSidebar } from "@/components/layouts/AppSidebar";
-import Link from "next/link";
 import {
   AppCard,
   CampaignCard,
@@ -120,21 +119,21 @@ export default function HomePage() {
                   the 21st century.
                 </p>
 
-                <div className="mt-8 w-full max-w-[732px]">
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Button href="/join" size="lg">
+                    Join Gitcoin
+                  </Button>
+                  <p className="font-serif text-gray-100">
+                    $100 a year, or 10,000 GTC staked
+                  </p>
+                </div>
+
+                <div className="mt-10 w-full max-w-[732px]">
                   <SearchBar
                     placeholder="Search or ask anything..."
                     className="w-full"
                   />
                 </div>
-              </div>
-              <div className="mt-30 flex flex-wrap items-center justify-center gap-4">
-                <Link href="/partner">
-                  <Button variant="primary">Partner with us</Button>
-                </Link>
-
-                <Link href="/contribute">
-                  <Button variant="secondary">Submit content</Button>
-                </Link>
               </div>
             </div>
           </div>
@@ -151,7 +150,7 @@ export default function HomePage() {
                 subtitle="What's happening now in AI/Ethereum funding"
                 href="/campaigns"
               />
-              <div className="grid gap-5 w-full [grid-template-columns:repeat(auto-fit,minmax(390px,1fr))]">
+              <div className="grid gap-5 w-full [grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))]">
                 {featuredCampaigns.map((campaign) => (
                   <CampaignCard
                     key={campaign.slug}
@@ -178,7 +177,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="mt-12 grid gap-8 [grid-template-columns:repeat(auto-fill,minmax(340px,1fr))]">
+              <div className="mt-12 grid gap-8 [grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))]">
                 {curateCards.map((card) => (
                   <CategoriesCard key={card.title} card={card} />
                 ))}
@@ -194,7 +193,7 @@ export default function HomePage() {
                   subtitle="Essential platforms shaping Ethereum funding"
                   href="/apps"
                 />
-                <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(320px,1fr))]">
+                <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))]">
                   {featuredApps.map((app) => (
                     <AppCard key={app.slug} app={app} variant="home" />
                   ))}
@@ -210,7 +209,7 @@ export default function HomePage() {
                 subtitle="Deep dives into funding mechanisms and trends"
                 href="/research"
               />
-              <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(290px,1fr))]">
+              <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))]">
                 {featuredResearch.map((research) => (
                   <ResearchCard
                     key={research.slug}

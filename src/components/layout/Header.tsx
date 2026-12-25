@@ -20,6 +20,7 @@ const aboutItems: DropdownItem[] = [
     href: "https://grants.gitcoin.co",
     external: true,
   },
+  { label: "Partner with us", href: "/partner" },
 ];
 
 const navLinks = [
@@ -108,7 +109,14 @@ export default function Header() {
         </Link>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <SearchBar placeholder="Search..." size="sm" className="w-48" />
+          <SearchBar
+            placeholder="Search..."
+            size="sm"
+            className="hidden w-48 sm:flex"
+          />
+          <Button href="/join" size="sm">
+            Join
+          </Button>
 
           <button
             type="button"
@@ -137,8 +145,8 @@ export default function Header() {
 
         <div className="hidden items-center xl:gap-8 gap-2 lg:flex">
           <SearchBar placeholder="Search..." size="sm" className="w-48" />
-          <Button variant="secondary" href="/partner" size="sm">
-            Partner with us
+          <Button href="/join" size="sm">
+            Join Gitcoin
           </Button>
         </div>
       </header>
@@ -148,6 +156,7 @@ export default function Header() {
           id="home-mobile-menu"
           className="mb-5 space-y-4 rounded-xl border border-gray-700 bg-gray-900/95 p-4 lg:hidden"
         >
+          <SearchBar placeholder="Search..." size="sm" className="sm:hidden" />
           <div className="space-y-2">
               <p className="text-sm font-semibold text-gray-400">About</p>
               {aboutItems.map((item) =>
@@ -185,12 +194,11 @@ export default function Header() {
             </Link>
           ))}
           <Button
-            variant="secondary"
-            href="/partner"
+            href="/join"
             size="sm"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Partner with us
+            Join Gitcoin
           </Button>
         </nav>
       )}

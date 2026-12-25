@@ -31,7 +31,7 @@ function readPublicImage(publicPath: string): string | null {
 let _fontRegular: Buffer | null = null;
 let _fontBold: Buffer | null = null;
 
-function loadFonts() {
+export function loadFonts() {
   if (!_fontRegular) {
     try {
       _fontRegular = fs.readFileSync(
@@ -44,7 +44,21 @@ function loadFonts() {
       // fonts unavailable — Satori will fall back to system sans-serif
     }
   }
-  return { fontRegular: _fontRegular, fontBold: _fontBold };
+  if (!_fontRegular || !_fontBold) return [];
+  return [
+    {
+      name: "BDOGrotesk",
+      data: _fontRegular,
+      weight: 400 as const,
+      style: "normal" as const,
+    },
+    {
+      name: "BDOGrotesk",
+      data: _fontBold,
+      weight: 700 as const,
+      style: "normal" as const,
+    },
+  ];
 }
 
 
@@ -82,24 +96,7 @@ export function generateOgImage(params: OgImageParams): ImageResponse {
   const titleSize =
     name.length > 70 ? 44 : name.length > 50 ? 56 : name.length > 30 ? 68 : 80;
 
-  const { fontRegular, fontBold } = loadFonts();
-  const fontOptions =
-    fontRegular && fontBold
-      ? [
-          {
-            name: "BDOGrotesk",
-            data: fontRegular,
-            weight: 400 as const,
-            style: "normal" as const,
-          },
-          {
-            name: "BDOGrotesk",
-            data: fontBold,
-            weight: 700 as const,
-            style: "normal" as const,
-          },
-        ]
-      : [];
+  const fontOptions = loadFonts();
 
   return new ImageResponse(
     <div

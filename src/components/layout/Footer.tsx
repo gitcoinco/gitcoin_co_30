@@ -59,6 +59,7 @@ const resourceLinks: FooterLink[] = [
 ];
 
 const communityLinks: FooterLink[] = [
+  { title: "Join Gitcoin", href: "/join" },
   { title: "Contribute", href: "/submit" },
   { title: "Guidelines", href: "/contribute" },
   { title: "Telegram", href: "https://t.me/+TIzf8MYT7DY0YWVh", external: true },
