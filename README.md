@@ -186,6 +186,7 @@ npm run build
 **`ctaUrl`** (research and campaigns, optional)
 - URL for a CTA button shown on the research detail page; the button label is derived automatically from `researchType` (e.g. `Book` → "Read Book")
 - For PDFs hosted in this repo: commit the file to `public/content-images/research/{slug}/book.pdf` via PR (team only) and set `ctaUrl: '/content-images/research/{slug}/book.pdf'`
+- For a campaign that has its own page on this site, use its full URL (`https://gitcoin.co/join`): the campaign's cards then link straight to that page
 - For external links: use a full `https://` URL
 
 **`authors`** (all content types, required)

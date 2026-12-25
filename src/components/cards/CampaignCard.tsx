@@ -64,7 +64,11 @@ export default function CampaignCard({
   variant = "home",
   ctaLabel = "Visit campaign",
 }: CampaignCardProps) {
-  const campaignUrl = `/campaigns/${campaign.slug}`;
+  // A campaign that lives on this site has its own page: go straight there.
+  const ownPage = campaign.ctaUrl?.startsWith("https://gitcoin.co/")
+    ? new URL(campaign.ctaUrl).pathname
+    : undefined;
+  const campaignUrl = ownPage ?? `/campaigns/${campaign.slug}`;
   const dateRange = getDateRange(campaign.startDate, campaign.endDate);
   const statusBadge = getStatusBadge(campaign.startDate, campaign.endDate);
 
@@ -111,7 +115,7 @@ export default function CampaignCard({
             )}
           </div>
           <Button variant="secondary" className="mt-auto">
-            {ctaLabel}
+            {ownPage ? campaign.name : ctaLabel}
           </Button>
         </article>
       </Link>

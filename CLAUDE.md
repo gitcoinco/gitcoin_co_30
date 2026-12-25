@@ -116,7 +116,7 @@ ctaUrl: '/content-images/research/{slug}/book.pdf'  # Optional — URL for a CTA
 
 ```yaml
 featured: true                    # Team only — set by Gitcoin team. Surfaces in featured section on /campaigns and homepage
-ctaUrl: 'https://...'             # Link to the campaign/round
+ctaUrl: 'https://...'             # Link to the campaign/round. A https://gitcoin.co/ page makes the campaign's cards link straight there
 matchingPoolUsd: '$1.5M'          # Total matching pool as a display string
 projectsCount: '265'              # Number of projects as a display string
 startDate: 'YYYY-MM-DD'

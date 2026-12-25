@@ -530,7 +530,7 @@ export function CategoryContent({
         <div
           className="grid gap-6"
           style={{
-            gridTemplateColumns: `repeat(auto-fill, minmax(${columns === 2 ? "380px" : "300px"}, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${columns === 2 ? "380px" : "300px"}), 1fr))`,
           }}
         >
           {sorted.map((item) => (

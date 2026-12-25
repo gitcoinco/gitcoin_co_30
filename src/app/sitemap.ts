@@ -10,6 +10,7 @@ const BASE_URL = "https://gitcoin.co";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`,             changeFrequency: "daily",   priority: 1.0 },
+    { url: `${BASE_URL}/join`,         changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE_URL}/mechanisms`,   changeFrequency: "weekly",  priority: 0.8 },
     { url: `${BASE_URL}/apps`,         changeFrequency: "weekly",  priority: 0.8 },
     { url: `${BASE_URL}/research`,     changeFrequency: "weekly",  priority: 0.8 },

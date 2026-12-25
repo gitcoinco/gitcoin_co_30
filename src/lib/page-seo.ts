@@ -23,7 +23,12 @@ const ogImage = {
   alt: siteTitle,
 };
 
-function meta(title: string, description: string, path: string): Metadata {
+function meta(
+  title: string,
+  description: string,
+  path: string,
+  image = ogImage,
+): Metadata {
   const url = `${BASE_URL}${path}`;
   return {
     title,
@@ -36,13 +41,13 @@ function meta(title: string, description: string, path: string): Metadata {
       title,
       description,
       url,
-      images: [ogImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage.url],
+      images: [image.url],
       site: "@gitcoin",
       creator: "@gitcoin",
     },
@@ -141,6 +146,17 @@ export const pageSeo = {
     "Partner With Us",
     "Partner with Gitcoin to support public goods funding in the Ethereum ecosystem.",
     "/partner",
+  ),
+  join: meta(
+    "Join Gitcoin",
+    "See where techno-capital is headed and help steer it. Briefings, relationships and a yearly zine, for $100 a year or 10,000 GTC staked.",
+    "/join",
+    {
+      url: `${BASE_URL}/join/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: "Join Gitcoin for $100 a year or 10,000 GTC staked",
+    },
   ),
   privacyPolicy: meta(
     "Privacy Policy",

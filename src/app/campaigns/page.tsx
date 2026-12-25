@@ -17,7 +17,7 @@ import { pageSeo } from "@/lib/page-seo";
 export const metadata: Metadata = pageSeo.campaigns;
 
 export default function CampaignsPage() {
-  const featuredCampaigns = getFeaturedCampaigns(2);
+  const featuredCampaigns = getFeaturedCampaigns(3);
   return (
     <ListPageLayout sidebar={<AppSidebar />}>
       <ListPageHeader
@@ -34,7 +34,7 @@ export default function CampaignsPage() {
 
 "
         />
-        <ItemsGrid columns={2}>
+        <ItemsGrid columns={3}>
           {featuredCampaigns.map((campaign) => (
             <CampaignCard
               key={campaign.slug}
