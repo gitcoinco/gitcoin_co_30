@@ -349,7 +349,7 @@ export function ItemsGrid({ children, columns = 3 }: ItemsGridProps) {
     <div
       className="grid gap-6"
       style={{
-        gridTemplateColumns: `repeat(auto-fill, minmax(${columns === 2 ? "380px" : "320px"}, 1fr))`,
+        gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${columns === 2 ? "380px" : "320px"}), 1fr))`,
       }}
     >
       {children}

@@ -1,14 +1,7 @@
 /* Hallmark · macrostructure: Split Studio · tone: plain, warm · anchor hue: teal
- * theme: Gitcoin site tokens (globals.css) · zine cover: love.fund rose
- * nav/footer: existing site chrome · enrichment: hand-built SVG cover
+ * theme: Gitcoin site tokens (globals.css)
+ * nav/footer: existing site chrome · enrichment: love.fund zine cover
  * pre-emit critique: P4 H5 E4 S4 R5 V4 */
-.zine {
-  --zine-paper: oklch(93% 0.025 40);
-  --zine-ink: oklch(24% 0.05 350);
-  --zine-rose: oklch(55% 0.17 15);
-  --zine-gold: oklch(70% 0.13 75);
-}
-
 /* The HubSpot embed ships its own markup. Show the email field only: every
    other field on that form is optional. Its inline theme is more specific than any class
    here, hence the !important. */

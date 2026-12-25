@@ -81,7 +81,7 @@ const websiteJsonLd = {
 
 export default function HomePage() {
   const featuredApps = getFeaturedApps(3);
-  const featuredCampaigns = getFeaturedCampaigns(2);
+  const featuredCampaigns = getFeaturedCampaigns(3);
   const featuredResearch = getFeaturedResearch(4);
 
   return (

@@ -149,7 +149,7 @@ export const pageSeo = {
   ),
   join: meta(
     "Join Gitcoin",
-    "Become a Gitcoin member for $100 a year or 10,000 GTC staked. Get briefings, relationships and a yearly zine, starting with the love.fund zine.",
+    "See where techno-capital is headed and help steer it. Briefings, relationships and a yearly zine, for $100 a year or 10,000 GTC staked.",
     "/join",
     {
       url: `${BASE_URL}/join/opengraph-image`,
