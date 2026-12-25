@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import HubSpotForm from "@/components/HubSpotForm";
 import { Button } from "@/components/ui";
@@ -12,20 +12,35 @@ const WAYS = Object.keys(waysToJoin) as WayToJoin[];
 export default function JoinPanel() {
   const [way, setWay] = useState<WayToJoin>("pay");
   const [reserved, setReserved] = useState(false);
+  const email = useRef("");
+  const confirmation = useRef<HTMLDivElement>(null);
   const { cta, url } = waysToJoin[way];
+
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("way");
+    if (asked === "stake") setWay(asked);
+  }, []);
+
+  useEffect(() => {
+    if (reserved) confirmation.current?.focus();
+  }, [reserved]);
 
   function choose(next: WayToJoin) {
     setWay(next);
     // HubSpot records the page URL with each signup, so this tells us which
     // way of joining the person picked.
-    window.history.replaceState(null, "", `?way=${next}`);
+    const params = new URLSearchParams(window.location.search);
+    params.set("way", next);
+    window.history.replaceState(null, "", `?${params}`);
   }
 
   if (reserved) {
     return (
       <div
+        ref={confirmation}
+        tabIndex={-1}
         role="status"
-        className="mt-8 rounded-xl border border-teal-500 bg-gray-950 p-6"
+        className="outline-none mt-8 rounded-xl border border-teal-500 bg-gray-950 p-6"
       >
         <p className="text-xl font-heading font-semibold">Your spot is saved.</p>
         <p className="mt-2 font-serif text-gray-200">
@@ -79,7 +94,13 @@ export default function JoinPanel() {
       )}
 
       {!url && (
-        <div className={`mt-5 ${styles.form}`}>
+        <div
+          className={`mt-5 ${styles.form}`}
+          onInput={({ target }) => {
+            if (target instanceof HTMLInputElement && target.type === "email")
+              email.current = target.value;
+          }}
+        >
           <HubSpotForm
             // HubSpot reads the page URL once, when it draws the form.
             key={way}
@@ -87,6 +108,7 @@ export default function JoinPanel() {
             formId="72986fd8-0b97-4b96-aeab-ada3bfa90be2"
             formInstanceId={`join-${way}`}
             submitText="Save my spot"
+            defaultEmail={email.current}
             onSubmitted={() => {
               setReserved(true);
               sendGAEvent("event", "join_reserve", { way });
